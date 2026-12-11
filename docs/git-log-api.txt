@@ -1,0 +1,43 @@
+commit 9e4a52aebc438e91a0c76e83aa88d9ddd21edd79
+Author: Julian Espinosa Llanos <Junsa64@users.noreply.github.com>
+Date:   Fri Dec 11 14:31:44 2026 -0700
+
+    tienda API: pago duplicado, API REST, JaCoCo, OpenAPI y Javadoc
+    
+    RF-10: PagoService rechaza un segundo pago del mismo carrito con PagoDuplicadoException, sin guardar ni avisar (prueba @DataJpaTest con H2).
+    
+    API REST probada con @WebMvcTest: POST/GET /api/carritos/{id}/pago (201, 409, 422, 404) y GET/POST /api/productos. 17 pruebas en verde.
+    
+    JaCoCo 0.8.15, springdoc-openapi 3.2.1 (Swagger UI) y Javadoc en clases y metodos publicos, sin cambiar codigo.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    Claude-Session: https://claude.ai/code/session_01S7g2oU7EiBc8JvDdDgZNfp
+
+ docs/git-log-tdd.txt                               | 21 ++++++
+ docs/git-log.txt                                   | 40 +++++++++++
+ pom.xml                                            | 26 +++++++
+ .../java/mx/itson/tienda/TiendaApplication.java    |  9 +++
+ .../tienda/catalogo/api/ProductoController.java    | 55 ++++++++++++++
+ .../itson/tienda/catalogo/api/ProductoRequest.java | 12 ++++
+ .../tienda/catalogo/api/ProductoResponse.java      | 18 +++++
+ .../catalogo/application/ProductoService.java      | 46 ++++++++++++
+ .../infrastructure/ProductoRepository.java         |  6 +-
+ .../java/mx/itson/tienda/pago/api/ErroresPago.java | 42 +++++++++++
+ .../mx/itson/tienda/pago/api/PagoController.java   | 67 +++++++++++++++++
+ .../java/mx/itson/tienda/pago/api/PagoRequest.java | 12 ++++
+ .../mx/itson/tienda/pago/api/TicketResponse.java   | 24 +++++++
+ .../tienda/pago/application/CobroService.java      | 83 ++++++++++++++++++++++
+ .../tienda/pago/application/NotificadorTicket.java |  6 ++
+ .../pago/application/PagoDuplicadoException.java   | 19 +++++
+ .../itson/tienda/pago/application/PagoService.java | 27 ++++++-
+ .../application/TarjetaRechazadaException.java     | 17 +++++
+ .../mx/itson/tienda/pago/domain/NumeroTarjeta.java | 45 +++++++++++-
+ .../pago/infrastructure/NotificadorTicketLog.java  |  6 ++
+ .../tienda/pago/infrastructure/PagoRepository.java | 20 ++++++
+ src/main/resources/application.properties          |  2 +
+ src/main/resources/data.sql                        |  3 +
+ .../tienda/catalogo/ProductoControllerTest.java    | 58 +++++++++++++++
+ .../mx/itson/tienda/pago/PagoControllerTest.java   | 80 +++++++++++++++++++++
+ .../mx/itson/tienda/pago/PagoDuplicadoTest.java    | 46 ++++++++++++
+ 26 files changed, 787 insertions(+), 3 deletions(-)

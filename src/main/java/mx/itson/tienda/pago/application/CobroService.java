@@ -63,12 +63,40 @@ public class CobroService {
         if (!tarjeta.esValida()) {
             throw new TarjetaRechazadaException("Número de tarjeta inválido");
         }
-        String digitos = tarjeta.digitos();
-        BinCatalogo bin = bins.findById(digitos.substring(0, 8))
-                .or(() -> bins.findById(digitos.substring(0, 6)))
-                .orElseThrow(() -> new TarjetaRechazadaException("Banco no identificado"));
+        BinCatalogo bin = buscarBin(tarjeta.digitos());
         String folio = "T-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
         return pagoService.registrar(new Pago(carritoId, folio, bin, tarjeta.ultimos4(), total));
+    }
+
+    /**
+     * Identifica el banco emisor y la ciudad de una tarjeta a partir de sus primeros dígitos
+     * (paso c), sin cobrar ni guardar nada.
+     * <ol>
+     *   <li>Valida el número (13 a 19 dígitos y Luhn).</li>
+     *   <li>Busca el BIN con los primeros 8 dígitos; si no existe, con los primeros 6.</li>
+     * </ol>
+     * El resultado no incluye ningún dígito de la tarjeta.
+     *
+     * @param numeroTarjeta número tal como lo escribió el cliente
+     * @return banco emisor y ciudad del BIN encontrado
+     * @throws TarjetaRechazadaException si el número es inválido ("Número de tarjeta inválido")
+     *                                   o su BIN no está en el catálogo ("Banco no identificado")
+     * @throws NullPointerException      si {@code numeroTarjeta} es {@code null}
+     */
+    public EmisorTarjeta identificarEmisor(String numeroTarjeta) {
+        NumeroTarjeta tarjeta = new NumeroTarjeta(numeroTarjeta);
+        if (!tarjeta.esValida()) {
+            throw new TarjetaRechazadaException("Número de tarjeta inválido");
+        }
+        BinCatalogo bin = buscarBin(tarjeta.digitos());
+        return new EmisorTarjeta(bin.getBancoEmisor(), bin.getCiudad());
+    }
+
+    /** Busca el BIN con los primeros 8 dígitos y, si no existe, con los primeros 6. */
+    private BinCatalogo buscarBin(String digitos) {
+        return bins.findById(digitos.substring(0, 8))
+                .or(() -> bins.findById(digitos.substring(0, 6)))
+                .orElseThrow(() -> new TarjetaRechazadaException("Banco no identificado"));
     }
 
     /**

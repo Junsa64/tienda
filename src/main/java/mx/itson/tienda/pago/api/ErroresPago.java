@@ -10,10 +10,10 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /**
  * Traduce las excepciones de negocio del pago a respuestas HTTP con cuerpo
- * {@code {"error": "mensaje"}}. Solo aplica a {@link PagoController}.
+ * {@code {"error": "mensaje"}}. Aplica a {@link PagoController} y a {@link TarjetaController}.
  * Cualquier otra excepción (por ejemplo un {@code NullPointerException}) sigue siendo 500.
  */
-@RestControllerAdvice(assignableTypes = PagoController.class)
+@RestControllerAdvice(assignableTypes = {PagoController.class, TarjetaController.class})
 public class ErroresPago {
 
     /**
