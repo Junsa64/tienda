@@ -20,3 +20,9 @@
 - Javadoc en español en clases y métodos públicos nuevos; si cambias un método, actualiza su comentario.
 - Nunca guardes ni registres en logs el número completo de la tarjeta (solo BIN y últimos 4).
 - Dinero siempre con `BigDecimal`.
+
+## Ramas
+- `main` es producción y `develop` es integración. Nunca trabajes ni hagas commit directo en ninguna de las dos.
+- Antes de cambiar código, crea desde `develop` una rama del tipo que corresponda: `feature/`, `bugfix/`, `chore/` o `refactor/`; `hotfix/` sale de `main`.
+- Nombre corto en minúsculas y con guiones, p. ej. `feature/frontend-compra`.
+- Corre `mvnw verify`, haz commit en la rama y propón el título del pull request.
