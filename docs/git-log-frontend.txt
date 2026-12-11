@@ -1,0 +1,19 @@
+commit a77391eaa33845afc0ee73505670ff133b56d095
+Author: Julian Espinosa Llanos <Junsa64@users.noreply.github.com>
+Date:   Fri Dec 11 14:41:55 2026 -0700
+
+    feat: pantalla de compra con HTML y JavaScript (fetch)
+    
+    index.html, app.js y estilos.css en static: lista de productos (GET /api/productos), productos seleccionados con subtotal y total, datos de la tarjeta (POST /api/tarjetas/emisor) y pago con ticket (POST /api/carritos/{id}/pago); 409 muestra 'Este carrito ya fue pagado'.
+    
+    H2 en memoria con nombre fijo (tiendadb) y consola H2 activada para desarrollo.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    Claude-Session: https://claude.ai/code/session_01S7g2oU7EiBc8JvDdDgZNfp
+
+ src/main/resources/application.properties |   3 +
+ src/main/resources/static/app.js          | 195 ++++++++++++++++++++++++++++++
+ src/main/resources/static/estilos.css     |  30 +++++
+ src/main/resources/static/index.html      |  48 ++++++++
+ 4 files changed, 276 insertions(+)
