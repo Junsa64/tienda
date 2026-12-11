@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda · Comprar producto</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header>
+    <h1>Tienda</h1>
+    <p>Caso de uso 6 · Comprar producto</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="t-productos">
+      <h2 id="t-productos">a. Productos</h2>
+      <table>
+        <thead><tr><th>Producto</th><th class="num">Costo</th><th class="num">Cantidad</th><th></th></tr></thead>
+        <tbody id="productos"><tr><td colspan="4" class="vacio">Cargando…</td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="panel" aria-labelledby="t-seleccion">
+      <h2 id="t-seleccion">b. Productos seleccionados</h2>
+      <table>
+        <thead><tr><th>Producto</th><th class="num">Cant.</th><th class="num">Subtotal</th><th></th></tr></thead>
+        <tbody id="seleccion"><tr><td colspan="4" class="vacio">Aún no agregas productos.</td></tr></tbody>
+        <tfoot><tr><th colspan="2">Total</th><th class="num" id="total">$0.00</th><th></th></tr></tfoot>
+      </table>
+    </section>
+
+    <section class="panel ancho" aria-labelledby="t-pago">
+      <h2 id="t-pago">c. Pago</h2>
+      <form id="form-pago" autocomplete="off">
+        <label for="tarjeta">Número de tarjeta</label>
+        <input id="tarjeta" inputmode="numeric" placeholder="4111 1111 1111 1111" maxlength="23" required>
+        <button type="button" id="btn-verificar">Ver datos de la tarjeta</button>
+        <button type="submit" id="btn-pagar" disabled>d. Pagar</button>
+      </form>
+      <div id="mensaje" role="status" aria-live="polite"></div>
+      <div id="zona-inferior"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
