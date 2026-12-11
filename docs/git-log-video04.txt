@@ -1,0 +1,36 @@
+commit 905592c8c77eaca7c4d9f0f2994247127e260fa8
+Author: Julian Espinosa Llanos <Junsa64@users.noreply.github.com>
+Date:   Fri Dec 11 14:32:05 2026 -0700
+
+    AGENTS.md, skills y agentes personalizados
+    
+    AGENTS.md (comandos, arquitectura y reglas) y CLAUDE.md que lo importa.
+    
+    Skills: nuevo-modulo (propia) y java-junit (de github/awesome-copilot, revisada antes de instalar). Agentes: planificador (solo lectura) e implementador.
+    
+    CobroService.identificarEmisor y POST /api/tarjetas/emisor con TDD; pruebas faltantes de CobroService (43 pruebas).
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    Claude-Session: https://claude.ai/code/session_01S7g2oU7EiBc8JvDdDgZNfp
+
+ .claude/agents/implementador.md                    |  10 ++
+ .claude/agents/planificador.md                     |  12 ++
+ .claude/skills/java-junit/SKILL.md                 |  86 ++++++++++
+ .../java-junit/references/assertj-and-mockito.md   | 162 +++++++++++++++++++
+ .../skills/java-junit/references/build-setup.md    | 136 ++++++++++++++++
+ .claude/skills/nuevo-modulo/SKILL.md               |  22 +++
+ AGENTS.md                                          |  22 +++
+ CLAUDE.md                                          |   1 +
+ docs/git-log-api.txt                               |  43 +++++
+ .../mx/itson/tienda/pago/api/EmisorRequest.java    |   9 ++
+ .../mx/itson/tienda/pago/api/EmisorResponse.java   |  27 ++++
+ .../java/mx/itson/tienda/pago/api/ErroresPago.java |   4 +-
+ .../itson/tienda/pago/api/TarjetaController.java   |  46 ++++++
+ .../tienda/pago/application/CobroService.java      |  36 ++++-
+ .../tienda/pago/application/EmisorTarjeta.java     |  11 ++
+ .../itson/tienda/pago/CobroServiceEmisorTest.java  |  66 ++++++++
+ .../mx/itson/tienda/pago/CobroServiceTest.java     | 174 +++++++++++++++++++++
+ .../itson/tienda/pago/TarjetaControllerTest.java   |  88 +++++++++++
+ .../tienda/pago/TarjetaEmisorIntegracionTest.java  |  52 ++++++
+ 19 files changed, 1001 insertions(+), 6 deletions(-)
