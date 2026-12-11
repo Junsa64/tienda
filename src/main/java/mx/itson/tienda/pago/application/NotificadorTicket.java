@@ -9,5 +9,11 @@ import java.math.BigDecimal;
  */
 public interface NotificadorTicket {
 
+    /**
+     * Avisa que se emitió un ticket. Nunca recibe el número de tarjeta.
+     *
+     * @param folio folio del ticket, por ejemplo {@code T-D73F3A0E}
+     * @param total total cobrado
+     */
     void avisar(String folio, BigDecimal total);
 }

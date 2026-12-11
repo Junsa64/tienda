@@ -16,6 +16,12 @@ public class NotificadorTicketLog implements NotificadorTicket {
 
     private static final Logger log = LoggerFactory.getLogger(NotificadorTicketLog.class);
 
+    /**
+     * Escribe en el log (nivel INFO): "Ticket {folio} emitido por un total de {total}".
+     *
+     * @param folio folio del ticket
+     * @param total total cobrado
+     */
     @Override
     public void avisar(String folio, BigDecimal total) {
         log.info("Ticket {} emitido por un total de {}", folio, total);

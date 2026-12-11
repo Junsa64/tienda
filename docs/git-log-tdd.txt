@@ -1,0 +1,21 @@
+commit 1ab1e4223998929c19f09f88fca7d65a55f3e296
+Author: Julian Espinosa Llanos <Junsa64@users.noreply.github.com>
+Date:   Fri Dec 11 14:31:44 2026 -0700
+
+    TDD tarjeta y aviso de ticket
+    
+    Regla NumeroTarjeta.esValida (13-19 digitos, espacios/guiones, Luhn): rojo, verde y refactor con 4 pruebas.
+    
+    PagoService.registrar guarda el pago y avisa por la interfaz NotificadorTicket; prueba con notificador falso; NotificadorTicketLog escribe en el log.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    Claude-Session: https://claude.ai/code/session_01S7g2oU7EiBc8JvDdDgZNfp
+
+ .../tienda/pago/application/NotificadorTicket.java | 13 +++++
+ .../itson/tienda/pago/application/PagoService.java | 24 +++++++++
+ .../mx/itson/tienda/pago/domain/NumeroTarjeta.java | 55 +++++++++++++++++++++
+ .../pago/infrastructure/NotificadorTicketLog.java  | 23 +++++++++
+ .../mx/itson/tienda/pago/NumeroTarjetaTest.java    | 35 +++++++++++++
+ .../java/mx/itson/tienda/pago/PagoServiceTest.java | 57 ++++++++++++++++++++++
+ 6 files changed, 207 insertions(+)

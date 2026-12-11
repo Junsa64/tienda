@@ -1,0 +1,40 @@
+commit 20100af8b011068d17ae2ed89c18113db3570827
+Author: Julian Espinosa Llanos <Junsa64@users.noreply.github.com>
+Date:   Fri Nov 27 02:01:39 2026 -0700
+
+    UC6 Comprar producto: modulos catalogo, compra y pago con entidades JPA y repositorios
+    
+    Paso 1: paquetes mx.itson.tienda.catalogo, compra y pago con package-info.java.
+    
+    Paso 2: entidades JPA y repositorios Spring Data por modulo (tablas producto, carrito, carrito_item, bin_catalogo, pago). Sin servicios ni controladores. mvnw test: 6 pruebas, 0 fallos.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+    
+    Claude-Session: https://claude.ai/code/session_01S7g2oU7EiBc8JvDdDgZNfp
+
+ .gitattributes                                     |   2 +
+ .gitignore                                         |  33 +++
+ .mvn/wrapper/maven-wrapper.properties              |   3 +
+ docs/plan-comprar-producto.md                      | 296 +++++++++++++++++++++
+ mvnw                                               | 295 ++++++++++++++++++++
+ mvnw.cmd                                           | 189 +++++++++++++
+ pom.xml                                            |  77 ++++++
+ .../java/mx/itson/tienda/TiendaApplication.java    |  13 +
+ .../mx/itson/tienda/catalogo/domain/Producto.java  |  65 +++++
+ .../infrastructure/ProductoRepository.java         |  12 +
+ .../mx/itson/tienda/catalogo/package-info.java     |   4 +
+ .../mx/itson/tienda/compra/domain/Carrito.java     |  48 ++++
+ .../mx/itson/tienda/compra/domain/CarritoItem.java |  86 ++++++
+ .../itson/tienda/compra/domain/EstadoCarrito.java  |   7 +
+ .../infrastructure/CarritoItemRepository.java      |  17 ++
+ .../compra/infrastructure/CarritoRepository.java   |   9 +
+ .../java/mx/itson/tienda/compra/package-info.java  |   4 +
+ .../mx/itson/tienda/pago/domain/BinCatalogo.java   |  50 ++++
+ .../java/mx/itson/tienda/pago/domain/Pago.java     | 113 ++++++++
+ .../pago/infrastructure/BinCatalogoRepository.java |   8 +
+ .../tienda/pago/infrastructure/PagoRepository.java |  14 +
+ .../java/mx/itson/tienda/pago/package-info.java    |   4 +
+ src/main/resources/application.properties          |   1 +
+ .../mx/itson/tienda/PersistenciaModulosTests.java  | 106 ++++++++
+ .../mx/itson/tienda/TiendaApplicationTests.java    |  13 +
+ 25 files changed, 1469 insertions(+)
